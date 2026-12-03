@@ -6,23 +6,4 @@
 
 <h1>Загрузить пользователей из CSV</h1>
 
-@if (!string.IsNullOrEmpty(Model?.Message))
-{
-    <div class="alert alert-info mt-3" role="alert">
-        @Model.Message
-    </div>
-}
-
-<form method="post" asp-action="Upload" enctype="multipart/form-data" class="mt-4">
-    <div class="mb-3">
-        <label for="file" class="form-label">Выберите CSV-файл:</label>
-        <input type="file" class="form-control" id="file" name="File" accept=".csv" />
-    </div>
-    <button type="submit" class="btn btn-primary">Загрузить</button>
-</form>
-
-<div class="mt-4">
-    <h3>Формат файла:</h3>
-    <p>CSV-файл должен содержать заголовки в первой строке:</p>
-    <pre>"Фамилия","Имя","Отчетсво","Логин","Роль"</pre>
-</div>
+<!-- Напишите свою реализацию для этого представления. -->

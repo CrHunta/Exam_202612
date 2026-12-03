@@ -19,18 +19,7 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var container = HttpContext.RequestServices.GetRequiredService<IRepositoryContainer>();
-        var users = await container.Users.GetAllAsync();
-
-        var userViewModels = users.Select(u => new UserViewModel
-        {
-            LastName = u.LastName,
-            FirstName = u.FirstName,
-            Patronymic = u.Patronymic,
-            Login = u.Login,
-            Role = u.Role,
-            ImageUrl = GetImageUrlByRole(u.Role)
-        }).ToList();
+        // Напишите свою реализацию для этого метода.
 
         return View(userViewModels);
     }
@@ -53,49 +42,12 @@ public class HomeController : Controller
     [HttpPost]
     public async Task<IActionResult> Upload(UploadViewModel model)
     {
-        if (model.File == null || model.File.Length == 0)
-        {
-            model.Message = "Файл не выбран.";
-            return View(model);
-        }
-
-        var ext = Path.GetExtension(model.File.FileName).ToLowerInvariant();
-        if (ext != ".csv")
-        {
-            model.Message = "Разрешены только CSV-файлы.";
-            return View(model);
-        }
-
-        var uploadsPath = Path.Combine(_env.WebRootPath, "uploads");
-        Directory.CreateDirectory(uploadsPath);
-
-        var filePath = Path.Combine(uploadsPath, "Users_import.csv");
-
-        using (var stream = new FileStream(filePath, FileMode.Create))
-        {
-            await model.File.CopyToAsync(stream);
-        }
-
-        try
-        {
-            var container = HttpContext.RequestServices.GetRequiredService<IRepositoryContainer>();
-            await container.ImportDataAsync(uploadsPath);
-            model.Message = "Данные успешно обновлены.";
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Ошибка при импорте данных.");
-            model.Message = $"Ошибка импорта: {ex.Message}";
-        }
+        // Напишите свою реализацию для этого метода.
 
         return View(model);
     }
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
-
+    
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
