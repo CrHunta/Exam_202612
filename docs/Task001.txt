@@ -1,2 +1,2 @@
-Добавь в представление src/Exam202612.Web/Views/Home/Index.cshtml фильтрацию по ролям. 
+В представлении src/Exam202612.Web/Views/Home/Index.cshtml список должен выводиться с сортировкой по столбцу ФИО. 
 

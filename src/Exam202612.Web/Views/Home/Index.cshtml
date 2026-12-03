@@ -9,11 +9,12 @@
 
     @if (Model.Any())
     {
+        var sortedUsers = Model.OrderBy(u => u.FullName);
         <div class="mb-3">
             <label for="roleFilter" class="form-label">Фильтр по ролям:</label>
             <select id="roleFilter" class="form-select" style="max-width: 300px;">
                 <option value="">Все роли</option>
-                @foreach (var role in Model.Select(u => u.Role).Distinct().OrderBy(r => r))
+                @foreach (var role in sortedUsers.Select(u => u.Role).Distinct().OrderBy(r => r))
                 {
                     <option value="@role">@role</option>
                 }
@@ -30,7 +31,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var user in Model)
+                @foreach (var user in sortedUsers)
                 {
                     <tr data-role="@user.Role">
                         <td>
